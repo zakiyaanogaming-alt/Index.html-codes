@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zack Dev | Cyberpunk UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif; /* Font-ga Hackers-ka */
+        }
+
+        body {
+            background-color: #0d0e15;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* Gadaasha Iftiimaysa */
+        .cyber-bg {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(0, 255, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 255, 0.08), transparent 25%);
+            z-index: 0;
+        }
+
+        /* Shabakada (Grid) Gadaasha */
+        .cyber-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: gridMove 10s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+        }
+
+        /* Main Container */
+        .cyber-container {
+            position: relative;
+            width: 420px;
+            min-height: 500px;
+            background: rgba(13, 14, 21, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid #0ff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), inset 0 0 20px rgba(0, 255, 255, 0.1);
+            padding: 40px;
+            z-index: 10;
+            overflow: hidden;
+            /* Geesaha go'an ee Cyberpunk */
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+        }
+
+        /* Iftiinka dhinaca (Neon Bar) */
+        .cyber-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: #0ff;
+            box-shadow: 0 0 15px #0ff;
+        }
+
+        /* Qaybta Foomamka isku bedelaya */
+        .form-wrapper {
+            position: relative;
+            width: 100%;
+            height: 380px;
+        }
+
+        .form-box {
+            position: absolute;
+            width: 100%;
+            transition: all 0.5s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(50px);
+        }
+
+        .form-box.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+
+        h2 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #0ff;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0ff;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 40px;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+        }
+
+        input:focus {
+            border-color: #f0f; /* Midabka Basaliga ah marka la taabto */
+            background: rgba(255, 0, 255, 0.05);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+        }
+        input:focus + i { color: #f0f; }
+
+        /* Badhanka Cyberpunk */
+        .cyber-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+        }
+
+        .cyber-btn:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 20px #0ff;
+        }
+
+        /* Register Button Midabkiisa */
+        .btn-magenta { border-color: #f0f; color: #f0f; }
+        .btn-magenta:hover { background: #f0f; box-shadow: 0 0 20px #f0f; }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #888;
+            font-family: sans-serif;
+        }
+
+        .switch-text span {
+            color: #0ff;
+            cursor: pointer;
+            text-decoration: underline;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .switch-text span:hover { color: #f0f; text-shadow: 0 0 10px #f0f; }
+
+    </style>
+</head>
+<body>
+
+    <div class="cyber-bg"></div>
+    <div class="cyber-grid"></div>
+
+    <div class="cyber-container">
+        
+        <div class="form-wrapper">
+            
+            <div class="form-box active" id="loginForm">
+                <h2>System_Login</h2>
+                
+                <div class="input-group">
+                    <i class="fas fa-user-ninja"></i>
+                    <input type="text" placeholder="ID_User">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-unlock-alt"></i>
+                    <input type="password" placeholder="Pass_Key">
+                </div>
+                
+                <button class="cyber-btn">Access Data</button>
+                
+                <p class="switch-text">New User? <span onclick="toggleCyber()">Init_Register</span></p>
+            </div>
+
+            <div class="form-box" id="registerForm">
+                <h2 style="color: #f0f; text-shadow: 0 0 10px #f0f;">New_Entity</h2>
+                
+                <div class="input-group">
+                    <i class="fas fa-id-badge" style="color:#f0f;"></i>
+                    <input type="text" placeholder="Designation (Name)" style="border-color:#f0f;">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-network-wired" style="color:#f0f;"></i>
+                    <input type="email" placeholder="Comms_Link (Email)" style="border-color:#f0f;">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-shield-alt" style="color:#f0f;"></i>
+                    <input type="password" placeholder="Set_Pass_Key" style="border-color:#f0f;">
+                </div>
+                
+                <button class="cyber-btn btn-magenta">Create Link</button>
+                
+                <p class="switch-text">Existing Link? <span style="color: #f0f;" onclick="toggleCyber()">Return_Login</span></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleCyber() {
+            const login = document.getElementById('loginForm');
+            const register = document.getElementById('registerForm');
+            
+            if (login.classList.contains('active')) {
+                login.classList.remove('active');
+                register.classList.add('active');
+            } else {
+                register.classList.remove('active');
+                login.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
